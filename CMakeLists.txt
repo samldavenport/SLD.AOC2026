@@ -14,7 +14,7 @@ find_package(GLEW REQUIRED)
 find_package(imgui CONFIG REQUIRED)
 find_package(OpenGL REQUIRED)
 
-add_executable(aoc2026 WIN32 src/win32.cpp)
+add_executable(aoc2026 WIN32 src/aoc2026.cpp)
 target_include_directories(aoc2026 PRIVATE include)
 target_compile_definitions(aoc2026 PRIVATE UNICODE _UNICODE)
 target_link_libraries(aoc2026 PRIVATE GLEW::GLEW imgui::imgui OpenGL::GL)
