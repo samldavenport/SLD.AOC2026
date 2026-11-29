@@ -2,11 +2,13 @@
 #define AOC2026_HPP
 
 #include <Windows.h>
+#include <sld.hpp>
 
 namespace aoc2026 {
    
     struct arena {
         
+
     };
 
     struct aoc2026 {
