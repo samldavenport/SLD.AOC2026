@@ -15,9 +15,12 @@ namespace aoc2026 {
         assert(stack_mem  != NULL);
 
         _aoc2026 = (aoc2026*)stack_mem;
-        _aoc2026->stack_pos  = sizeof(aoc2026);
-        _aoc2026->stack_size = stack_size;
-            
+        _aoc2026->stack_pos      = sizeof(aoc2026);
+        _aoc2026->stack_size     = stack_size;
+        _aoc2026->ptr_arena_list = arena_list_create();        
+
+        assert(_aoc2026->ptr_arena_list);
+
         return(_aoc2026);
     }
 

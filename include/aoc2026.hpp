@@ -23,8 +23,8 @@ namespace aoc2026 {
 
     AOC2026_FUNC arena_list* arena_list_create  (void);
     AOC2026_FUNC void        arena_list_destroy (void);
-    AOC2026_FUNC arena*      arena_alloc        (void);
-    AOC2026_FUNC void        arena_free         (arena* a);
+    AOC2026_FUNC arena*      arena_alloc        (arena_list* list);
+    AOC2026_FUNC void        arena_free         (arena_list* list, arena* a);
     AOC2026_FUNC u32         arena_reset        (arena* a);
     AOC2026_FUNC u32         arena_save         (arena* a);
     AOC2026_FUNC void        arena_revert       (arena* a, const u32 save);

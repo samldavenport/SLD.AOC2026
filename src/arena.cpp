@@ -37,8 +37,6 @@ namespace aoc2026 {
 
         list->first = NULL;
         list->last  = NULL;
-
-        _aoc2026->ptr_arena_list = list;
     
         return(list);
     }
@@ -65,10 +63,7 @@ namespace aoc2026 {
     
     AOC2026_FUNC arena*
     arena_alloc(
-        void) {
-
-        auto list = _aoc2026->ptr_arena_list;
-        assert(list);
+        arena_list* list) {
 
         auto a = (arena*)win32_memory_alloc(AOC2026_ARENA_SIZE); 
         assert(a); 
@@ -99,11 +94,10 @@ namespace aoc2026 {
 
     AOC2026_FUNC void
     arena_free(
-        arena* a) {
+        arena_list* list,
+        arena*      a) {
 
         assert(a);
-
-        auto list = _aoc2026->ptr_arena_list;
         assert(list);
         
         const bool is_first = (a == list->first);
@@ -125,7 +119,6 @@ namespace aoc2026 {
 
         assert(a);
         a->pos = sizeof(arena);
-
     }
     
     AOC2026_FUNC u32
