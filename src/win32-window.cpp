@@ -91,15 +91,39 @@ namespace aoc2026 {
         const ATOM class_atom = RegisterClassA(&window->class_type);
         assert(class_atom);
 
+        // center the window on the work area (the screen minus the taskbar) of the monitor the mouse is on
+        const s32 window_width  = 1024;
+        const s32 window_height = 768;
+
+        // fall back to the primary monitor if the cursor position can't be read
+        POINT cursor_pos = {0, 0};
+        (void)GetCursorPos(&cursor_pos);
+
+        MONITORINFO monitor_info = {};
+        monitor_info.cbSize = sizeof(monitor_info);
+        const HMONITOR monitor = MonitorFromPoint(cursor_pos, MONITOR_DEFAULTTOPRIMARY);
+        const bool     has_info = GetMonitorInfoA(monitor, &monitor_info);
+        assert(has_info);
+
+        const RECT work_area   = monitor_info.rcWork;
+        const s32  work_width  = (work_area.right  - work_area.left);
+        const s32  work_height = (work_area.bottom - work_area.top);
+
+        // if the window is bigger than the work area, pin it to the top left instead of going off screen
+        s32 window_x = work_area.left + ((work_width  - window_width)  / 2);
+        s32 window_y = work_area.top  + ((work_height - window_height) / 2);
+        if (window_x < work_area.left) window_x = work_area.left;
+        if (window_y < work_area.top)  window_y = work_area.top;
+
         // create window handle
         window->handle = CreateWindowA(
             window->class_type.lpszClassName,
             "AOC 2026",
             WS_OVERLAPPEDWINDOW,
-            CW_USEDEFAULT,
-            CW_USEDEFAULT,
-            1024,
-            768,
+            window_x,
+            window_y,
+            window_width,
+            window_height,
             NULL,
             NULL,
             window->class_type.hInstance,
