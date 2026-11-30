@@ -5,6 +5,7 @@
 #include "win32-memory.cpp"
 #include "win32-window.cpp"
 #include "arena.cpp"
+#include <imgui.h>
 
 namespace aoc2026 {
 
@@ -62,8 +63,29 @@ namespace aoc2026 {
             return(false);
         }
 
+        static bool show_demo_window = false;
+
         // frame
         win32_window_frame_start  (window);
+
+        if (ImGui::BeginMainMenuBar()) {
+
+            if (ImGui::BeginMenu("ImGui")) {
+
+                ImGui::MenuItem("Demo", NULL, &show_demo_window);
+                
+                
+
+                ImGui::EndMenu();
+            } 
+
+            ImGui::EndMainMenuBar();
+        }
+
+        if (show_demo_window) {
+            ImGui::ShowDemoWindow(&show_demo_window);
+        }
+
         win32_window_frame_render (window);
 
         return(true);

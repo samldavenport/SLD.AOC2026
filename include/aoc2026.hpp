@@ -4,6 +4,7 @@
 #include <Windows.h>
 #include <sld.hpp>
 #include <sld-opengl.hpp>
+#include <sld-strings.hpp>
 #include <assert.h>
 #include <imgui.h>
 #include <imgui_impl_opengl3.h>

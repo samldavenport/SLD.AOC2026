@@ -30,10 +30,14 @@ add_subdirectory(SLD.Core)
 set(SLD_OPENGL_STATIC ON CACHE BOOL "" FORCE)
 add_subdirectory(SLD.OpenGL)
 
+# SLD.Strings submodule (provides SLD::Strings), linked statically; reuses the SLD::Core target above
+set(SLD_STRINGS_STATIC ON CACHE BOOL "" FORCE)
+add_subdirectory(SLD.Strings)
+
 add_executable(aoc2026 WIN32 src/aoc2026.cpp)
 target_include_directories(aoc2026 PRIVATE include)
 target_compile_definitions(aoc2026 PRIVATE UNICODE _UNICODE _HAS_EXCEPTIONS=0)
 if(MSVC)
     target_compile_options(aoc2026 PRIVATE /EHs-)
 endif()
-target_link_libraries(aoc2026 PRIVATE SLD::Core SLD::OpenGL GLEW::GLEW imgui::imgui OpenGL::GL)
+target_link_libraries(aoc2026 PRIVATE SLD::Core SLD::OpenGL SLD::Strings GLEW::GLEW imgui::imgui OpenGL::GL)

@@ -4,3 +4,6 @@
 [submodule "SLD.OpenGL"]
 	path = SLD.OpenGL
 	url = https://github.com/samldavenport/SLD.OpenGL
+[submodule "SLD.Strings"]
+	path = SLD.Strings
+	url = https://github.com/samldavenport/SLD.Strings
