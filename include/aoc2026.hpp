@@ -9,6 +9,11 @@
 #include <imgui_impl_opengl3.h>
 #include <imgui_impl_win32.h>
 
+// the dockspace needs the imgui docking branch (vcpkg feature "docking-experimental")
+#ifndef IMGUI_HAS_DOCK
+#   error "imgui was built without docking support, enable the docking-experimental feature in vcpkg.json"
+#endif
+
 using namespace sld;
 
 #define AOC2026_ARENA_SIZE sld::size_kilobytes(64) 
