@@ -49,12 +49,12 @@ namespace aoc2026 {
         auto list = _aoc2026->ptr_arena_list;
         assert(list);
 
-        for (
-            arena* a = list->first;
-            a != NULL;
-            a = a->next) {
-
+        // grab next before freeing, the link lives inside the arena's own memory
+        arena* a = list->first;
+        while (a != NULL) {
+            arena* next = a->next;
             win32_memory_free((void*)a, AOC2026_ARENA_SIZE);
+            a = next;
         }
     
         list->first = NULL;
@@ -113,7 +113,7 @@ namespace aoc2026 {
         win32_memory_free((void*)a, AOC2026_ARENA_SIZE);
     }
 
-    AOC2026_FUNC u32
+    AOC2026_FUNC void 
     arena_reset(
         arena* a) {
 

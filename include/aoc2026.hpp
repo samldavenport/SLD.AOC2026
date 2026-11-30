@@ -3,7 +3,11 @@
 
 #include <Windows.h>
 #include <sld.hpp>
+#include <sld-opengl.hpp>
 #include <assert.h>
+#include <imgui.h>
+#include <imgui_impl_opengl3.h>
+#include <imgui_impl_win32.h>
 
 using namespace sld;
 
@@ -25,7 +29,7 @@ namespace aoc2026 {
     AOC2026_FUNC void        arena_list_destroy (void);
     AOC2026_FUNC arena*      arena_alloc        (arena_list* list);
     AOC2026_FUNC void        arena_free         (arena_list* list, arena* a);
-    AOC2026_FUNC u32         arena_reset        (arena* a);
+    AOC2026_FUNC void        arena_reset        (arena* a);
     AOC2026_FUNC u32         arena_save         (arena* a);
     AOC2026_FUNC void        arena_revert       (arena* a, const u32 save);
     AOC2026_FUNC void*       arena_push         (arena* a, const u32 size);
@@ -38,17 +42,37 @@ namespace aoc2026 {
     AOC2026_FUNC void  win32_memory_free  (void* mem, const u32 size);
 
     //--------------------------------------------------------------------
+    // WIN32 WINDOW 
+    //--------------------------------------------------------------------
+
+    struct win32_window;
+
+    AOC2026_FUNC win32_window* win32_window_open            (void);
+    AOC2026_FUNC void          win32_window_init_opengl     (win32_window* window);
+    AOC2026_FUNC void          win32_window_init_imgui      (win32_window* window);
+    AOC2026_FUNC void          win32_window_frame_start     (win32_window* window);
+    AOC2026_FUNC void          win32_window_frame_render    (win32_window* window);
+    AOC2026_FUNC void          win32_window_process_events  (win32_window* window);
+    AOC2026_FUNC bool          win32_window_quit_received   (win32_window* window);
+    AOC2026_FUNC void          win32_window_destroy         (win32_window* window);
+    AOC2026_FUNC void          win32_window_close           (void);
+
+
+    //--------------------------------------------------------------------
     // CONTEXT 
     //--------------------------------------------------------------------
 
     struct aoc2026 {
-        u32         stack_size;
-        u32         stack_pos;
-        arena_list* ptr_arena_list;    
+        u32           stack_size;
+        u32           stack_pos;
+        arena_list*   ptr_arena_list;    
+        win32_window* ptr_window;
     } static * _aoc2026;
 
-    AOC2026_FUNC aoc2026* aoc2026_create_and_init (const u32 stack_size, byte* stack_mem);
-    AOC2026_FUNC void*    aoc2026_stack_alloc     (const u32 size);
+    AOC2026_FUNC aoc2026* aoc2026_create_and_init   (const u32 stack_size, byte* stack_mem);
+    AOC2026_FUNC void*    aoc2026_stack_alloc       (const u32 size);
+    AOC2026_FUNC bool     aoc2026_update_and_render (void);
+    AOC2026_FUNC void     aoc2026_shutdown          (void);
 };
 
 #endif //AOC2026_HPP

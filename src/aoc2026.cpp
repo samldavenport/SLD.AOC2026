@@ -3,6 +3,8 @@
 #include "aoc2026.hpp"
 #include "win32-main.cpp"
 #include "win32-memory.cpp"
+#include "win32-window.cpp"
+#include "arena.cpp"
 
 namespace aoc2026 {
 
@@ -18,8 +20,10 @@ namespace aoc2026 {
         _aoc2026->stack_pos      = sizeof(aoc2026);
         _aoc2026->stack_size     = stack_size;
         _aoc2026->ptr_arena_list = arena_list_create();        
+        _aoc2026->ptr_window     = win32_window_open();
 
         assert(_aoc2026->ptr_arena_list);
+        assert(_aoc2026->ptr_window);
 
         return(_aoc2026);
     }
@@ -42,5 +46,45 @@ namespace aoc2026 {
         _aoc2026->stack_pos = new_pos;
 
         return(mem);
+    }
+    
+    AOC2026_FUNC bool
+    aoc2026_update_and_render(
+        void) {
+
+        assert(_aoc2026);
+        win32_window* window = _aoc2026->ptr_window;
+        assert(window);
+
+        // pump the queue first, WM_QUIT sets the quit flag
+        win32_window_process_events(window);
+        if (win32_window_quit_received(window)) {
+            return(false);
+        }
+
+        // frame
+        win32_window_frame_start  (window);
+        win32_window_frame_render (window);
+
+        return(true);
+    }
+
+    AOC2026_FUNC void
+    aoc2026_shutdown(
+        void) {
+
+        assert(_aoc2026);
+
+        // imgui, opengl, then the window itself
+        if (_aoc2026->ptr_window) {
+            win32_window_destroy(_aoc2026->ptr_window);
+            _aoc2026->ptr_window = NULL;
+        }
+
+        // free every arena; the list header itself lives on the stack, so it stays
+        if (_aoc2026->ptr_arena_list) {
+            arena_list_destroy();
+            _aoc2026->ptr_arena_list = NULL;
+        }
     }
 };
