@@ -63,7 +63,6 @@ namespace aoc2026 {
     AOC2026_FUNC void          win32_window_destroy         (win32_window* window);
     AOC2026_FUNC void          win32_window_close           (void);
 
-
     //--------------------------------------------------------------------
     // CONTEXT 
     //--------------------------------------------------------------------
@@ -79,6 +78,14 @@ namespace aoc2026 {
     AOC2026_FUNC void*    aoc2026_stack_alloc       (const u32 size);
     AOC2026_FUNC bool     aoc2026_update_and_render (void);
     AOC2026_FUNC void     aoc2026_shutdown          (void);
+    AOC2026_FUNC arena*   aoc2026_arena_alloc       (void);
+
+    //--------------------------------------------------------------------
+    // CHALLENGES 
+    //--------------------------------------------------------------------
+
+    AOC2026_FUNC void day_1(bool& is_open);
+
 };
 
 #endif //AOC2026_HPP

@@ -5,6 +5,7 @@
 #include "win32-memory.cpp"
 #include "win32-window.cpp"
 #include "arena.cpp"
+#include "day-1.cpp"
 #include <imgui.h>
 
 namespace aoc2026 {
@@ -64,20 +65,27 @@ namespace aoc2026 {
         }
 
         static bool show_demo_window = false;
+        static bool show_day_1       = false;
 
         // frame
         win32_window_frame_start  (window);
 
         if (ImGui::BeginMainMenuBar()) {
 
+            if (ImGui::BeginMenu("Challenges")) {
+
+                ImGui::MenuItem("Day 1: Dusty Shed", NULL, &show_day_1);
+                
+                ImGui::EndMenu();
+            }
+
             if (ImGui::BeginMenu("ImGui")) {
 
                 ImGui::MenuItem("Demo", NULL, &show_demo_window);
-                
-                
-
                 ImGui::EndMenu();
             } 
+
+            
 
             ImGui::EndMainMenuBar();
         }
@@ -85,6 +93,8 @@ namespace aoc2026 {
         if (show_demo_window) {
             ImGui::ShowDemoWindow(&show_demo_window);
         }
+
+        day_1(show_day_1);
 
         win32_window_frame_render (window);
 
@@ -108,5 +118,15 @@ namespace aoc2026 {
             arena_list_destroy();
             _aoc2026->ptr_arena_list = NULL;
         }
+    }
+    
+    AOC2026_FUNC arena*
+    aoc2026_arena_alloc(
+        void) {
+
+        assert(_aoc2026);
+
+        arena* a = arena_alloc(_aoc2026->ptr_arena_list);
+        return(a);
     }
 };

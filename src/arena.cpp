@@ -147,8 +147,8 @@ namespace aoc2026 {
         const u32 size) {
 
         assert(a);
-        assert(a->pos >  sizeof(arena));
-        assert(a->pos <  AOC2026_ARENA_SIZE);
+        assert(a->pos >=  sizeof(arena));
+        assert(a->pos <   AOC2026_ARENA_SIZE);
         assert(size   != 0);
     
         const u32 new_pos = a->pos + size;
