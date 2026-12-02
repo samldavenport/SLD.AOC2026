@@ -1,13 +1,14 @@
 #pragma once
 
 #include "aoc2026.hpp"
+#include "sld.hpp"
 #include <cerrno>
 #include <imgui.h>
 #include <string.h>
 
 namespace aoc2026 {
 
-    static constexpr u32 DAY_1_INPUT_BUFFER_SIZE = 2048;
+    static constexpr u32 DAY_1_INPUT_BUFFER_SIZE = size_kilobytes(16);
 
     struct day_1_state {
         arena* arena;
@@ -18,6 +19,7 @@ namespace aoc2026 {
         u32    number_count;
         u32*   array_numbers;
         u32*   array_occurrences;
+        u32    result;
     } static * _d1_state;
 
     inline void
@@ -131,7 +133,52 @@ namespace aoc2026 {
             _d1_state->array_occurrences [i_number] = 1;
             ++i_number;
         }
+
+        // if we don't have at least 3 numbers, the list is invalid
+        if (_d1_state->number_count < 3) return;
+
+        // now we can sort the numbers
+        const u32 max_outer_passes      = _d1_state->number_count - 1;
+        const u32 max_inner_comparisons =  (_d1_state->number_count * (_d1_state->number_count - 1)) / 2;
+        for (
+            u32 i_pass = 0;
+                i_pass < max_outer_passes;
+              ++i_pass
+        ) {
+          
+            bool did_swap = false;
+
+            for (
+                u32 i_occurrence = 0;
+                    i_occurrence < _d1_state->number_count - i_pass - 1;
+                  ++i_occurrence
+            ) {
+
+                const u32 occurrence_curr = _d1_state->array_occurrences[i_occurrence];
+                const u32 occurrence_next = _d1_state->array_occurrences[i_occurrence + 1];
+
+                if (occurrence_curr > occurrence_next) {
+                    const u32 number_curr = _d1_state->array_numbers[i_occurrence];
+                    const u32 number_next = _d1_state->array_numbers[i_occurrence + 1];
+                    _d1_state->array_occurrences [i_occurrence + 1] = occurrence_curr;
+                    _d1_state->array_occurrences [i_occurrence]     = occurrence_next;
+                    _d1_state->array_numbers     [i_occurrence + 1] = number_curr;
+                    _d1_state->array_numbers     [i_occurrence]     = number_next;
+                    did_swap = true; 
+                }
+            }
+
+            if (!did_swap) break;
+        }
+    
+        // now, grab the top 3 numbers and multiply together
+        const u32 i_number_top = _d1_state->number_count - 1;
+        const u32 number_0     = _d1_state->array_numbers[i_number_top];
+        const u32 number_1     = _d1_state->array_numbers[i_number_top - 1];
+        const u32 number_2     = _d1_state->array_numbers[i_number_top - 2];
+        _d1_state->result      =  number_0 * number_1 * number_2;
     }
+
 
     AOC2026_FUNC void
     day_1(
@@ -143,6 +190,8 @@ namespace aoc2026 {
         day_1_init();
         day_1_input();
         day_1_process_input();
+
+        ImGui::Text("%d", _d1_state->result);
 
         ImGui::End();
     }
