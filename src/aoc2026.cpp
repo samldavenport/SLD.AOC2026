@@ -6,6 +6,7 @@
 #include "win32-window.cpp"
 #include "arena.cpp"
 #include "day-1.cpp"
+#include "day-2.cpp"
 #include <imgui.h>
 
 namespace aoc2026 {
@@ -66,6 +67,7 @@ namespace aoc2026 {
 
         static bool show_demo_window = false;
         static bool show_day_1       = false;
+        static bool show_day_2       = false;
 
         // frame
         win32_window_frame_start  (window);
@@ -74,7 +76,8 @@ namespace aoc2026 {
 
             if (ImGui::BeginMenu("Challenges")) {
 
-                ImGui::MenuItem("Day 1: Dusty Shed", NULL, &show_day_1);
+                ImGui::MenuItem("Day 1: Dusty Shed",           NULL, &show_day_1);
+                ImGui::MenuItem("Day 2: Fulminating Farmland", NULL, &show_day_2);
                 
                 ImGui::EndMenu();
             }
@@ -95,6 +98,7 @@ namespace aoc2026 {
         }
 
         day_1(show_day_1);
+        day_2(show_day_2);
 
         win32_window_frame_render (window);
 

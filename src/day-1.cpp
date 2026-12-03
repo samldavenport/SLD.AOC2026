@@ -8,7 +8,6 @@
 
 namespace aoc2026 {
 
-    static constexpr u32 DAY_1_INPUT_BUFFER_SIZE = size_kilobytes(16);
 
     struct day_1_state {
         arena* arena;
@@ -30,7 +29,7 @@ namespace aoc2026 {
             assert(_d1_state);
 
             _d1_state->arena         = aoc2026_arena_alloc();
-            _d1_state->input         = (cchar*)arena_push(_d1_state->arena,  DAY_1_INPUT_BUFFER_SIZE);
+            _d1_state->input         = (cchar*)arena_push(_d1_state->arena,  INPUT_BUFFER_SIZE);
             _d1_state->process_input = false;
             _d1_state->save_point    = arena_save(_d1_state->arena);
         };
@@ -47,7 +46,7 @@ namespace aoc2026 {
         ImGui::InputTextMultiline(
             "##day_1_input",
             _d1_state->input,
-            DAY_1_INPUT_BUFFER_SIZE,
+            INPUT_BUFFER_SIZE,
             ImVec2(-FLT_MIN, ImGui::GetTextLineHeight() * 16),
             flags
         );
@@ -71,7 +70,7 @@ namespace aoc2026 {
         u32 count_lines = 1;
         for (
             u32 i_char = 0;
-                i_char < DAY_1_INPUT_BUFFER_SIZE;
+                i_char < INPUT_BUFFER_SIZE;
               ++i_char) {
 
             const cchar c = _d1_state->input[i_char];
