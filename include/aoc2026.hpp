@@ -84,7 +84,9 @@ namespace aoc2026 {
     // CHALLENGES 
     //--------------------------------------------------------------------
 
-    AOC2026_FUNC void day_1(bool& is_open);
+    AOC2026_FUNC void day_1 (bool& is_open);
+    AOC2026_FUNC void day_2 (bool& is_open);
+
 
 };
 
