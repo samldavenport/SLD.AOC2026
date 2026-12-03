@@ -81,7 +81,6 @@ namespace aoc2026 {
                 ImGui::MenuItem("Day 1: Dusty Shed",           NULL, &show_day_1);
                 ImGui::MenuItem("Day 2: Fulminating Farmland", NULL, &show_day_2);
                 ImGui::MenuItem("Day 3: Foggy Forest",         NULL, &show_day_3);
-                
                 ImGui::EndMenu();
             }
 
