@@ -119,7 +119,6 @@ namespace aoc2026 {
             instr_prev = instr_curr;
             _d2_state->result += distance;
         }
-
     }
 
     AOC2026_FUNC void

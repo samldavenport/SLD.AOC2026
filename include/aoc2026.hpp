@@ -24,7 +24,7 @@ using namespace sld;
 
 namespace aoc2026 {
    
-    static constexpr u32 INPUT_BUFFER_SIZE = size_kilobytes(16);
+    static constexpr u32 INPUT_BUFFER_SIZE = size_kilobytes(32);
     
     //--------------------------------------------------------------------
     // ARENAS 
@@ -88,6 +88,7 @@ namespace aoc2026 {
 
     AOC2026_FUNC void day_1 (bool& is_open);
     AOC2026_FUNC void day_2 (bool& is_open);
+    AOC2026_FUNC void day_3 (bool& is_open);
 
 
 };
