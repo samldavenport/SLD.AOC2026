@@ -8,6 +8,7 @@
 #include "day-1.cpp"
 #include "day-2.cpp"
 #include "day-3.cpp"
+#include "day-4.cpp"
 #include <imgui.h>
 
 namespace aoc2026 {
@@ -70,6 +71,7 @@ namespace aoc2026 {
         static bool show_day_1       = false;
         static bool show_day_2       = false;
         static bool show_day_3       = false;
+        static bool show_day_4       = false;
 
         // frame
         win32_window_frame_start  (window);
@@ -81,6 +83,7 @@ namespace aoc2026 {
                 ImGui::MenuItem("Day 1: Dusty Shed",           NULL, &show_day_1);
                 ImGui::MenuItem("Day 2: Fulminating Farmland", NULL, &show_day_2);
                 ImGui::MenuItem("Day 3: Foggy Forest",         NULL, &show_day_3);
+                ImGui::MenuItem("Day 4: Perilous Pier",        NULL, &show_day_4);
                 ImGui::EndMenu();
             }
 
@@ -101,6 +104,7 @@ namespace aoc2026 {
         day_1(show_day_1);
         day_2(show_day_2);
         day_3(show_day_3);
+        day_4(show_day_4);
 
         win32_window_frame_render (window);
 

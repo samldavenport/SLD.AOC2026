@@ -89,6 +89,7 @@ namespace aoc2026 {
     AOC2026_FUNC void day_1 (bool& is_open);
     AOC2026_FUNC void day_2 (bool& is_open);
     AOC2026_FUNC void day_3 (bool& is_open);
+    AOC2026_FUNC void day_4 (bool& is_open);
 
 
 };
