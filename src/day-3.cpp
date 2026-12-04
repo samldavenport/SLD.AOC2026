@@ -271,7 +271,12 @@ namespace aoc2026 {
                             const s32   c2_c3_diff_y = c0_c1_diff_y;
                             const u32   c3_row       = (u32)(c2_row - c2_c3_diff_y); 
                             const u32   c3_col       = (u32)(c2_col + c2_c3_diff_x); 
-                            if (c3_row > count_rows || c3_col > count_cols) continue;
+                            if (
+                                c3_row > count_rows ||
+                                c3_col > count_cols ||
+                                c2_c3_diff_x == 0   ||
+                                c2_c3_diff_y == 0)
+                            continue;
                             
                             // check if c3 is a tree
                             const u32   i_c3         = (c3_row * row_width) + c3_col; 
